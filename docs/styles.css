@@ -45,7 +45,7 @@ button:enabled:hover { color: #354232; }
 
 /* Cup picker */
 #cups, .inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-#cups { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 15px 0 24px; }
+#cups { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 15px 0 24px; }
 .card {
   position: relative;
   text-align: center;
