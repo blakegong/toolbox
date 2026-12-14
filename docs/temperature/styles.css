@@ -28,12 +28,10 @@
   grid-template-columns: 1.25em minmax(0, 1fr) 1.25em;
   background: white;
   height: 54px;
-  margin: 0;
   padding: 0 6px;
   gap: 2px;
 }
 .reading input { grid-column: 2; padding: 0; font-size: clamp(17px, 4.8vw, 23px); text-align: center; }
-.reading span { font-size: 16px; }
 .pair { position: relative; }
 .pair::before {
   content: '';

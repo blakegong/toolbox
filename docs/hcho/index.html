@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="../icon-192.png">
   <script type="module" src="../shared/offline.js?v=c509b8a5d07b"></script>
   <title>HCHO converter · Toolbox</title>
-  <link rel="stylesheet" href="../shared/base.css?v=18a00b03d65d">
-  <link rel="stylesheet" href="../shared/converter.css?v=2c5aaaf09489">
-  <link rel="stylesheet" href="./styles.css?v=a6307c247b8c">
+  <link rel="stylesheet" href="../shared/base.css?v=bd3100ff92a0">
+  <link rel="stylesheet" href="../shared/converter.css?v=66acb3a85620">
+  <link rel="stylesheet" href="./styles.css?v=4e7ac9544d8a">
 </head>
 <body>
   <main>
@@ -35,8 +35,8 @@
           </div>
           <div class="presets" role="group" aria-label="Concentration presets">
             <small>Presets</small>
-            <button data-ppb="40">40 ppb</button>
-            <button data-ppb="100">100 ppb</button>
+            <button class="choice" data-ppb="40">40 ppb</button>
+            <button class="choice" data-ppb="100">100 ppb</button>
           </div>
         </div>
         <span class="arrow" aria-hidden="true">↔</span>
@@ -50,12 +50,12 @@
       </div>
       <div role="status" id="message"></div>
       <div role="status" id="announcement"></div>
-      <div class="conditions">
+      <div class="line conditions">
         <div>
           <label for="air-temp">Air temperature</label>
           <small>Assumes 1 atm pressure</small>
         </div>
-        <div class="field">
+        <div class="field stepper">
           <button id="cooler" aria-label="Decrease temperature by 0.5 degrees Celsius">−</button>
           <input id="air-temp" inputmode="decimal" maxlength="12" autocomplete="off" aria-describedby="degrees">
           <span id="degrees">°C</span>

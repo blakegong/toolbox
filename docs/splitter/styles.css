@@ -1,5 +1,5 @@
 /* Cup picker */
-#cups, .inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#cups, .inputs { display: grid; gap: 12px; }
 #cups { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 15px 0 24px; }
 .card {
   position: relative;
@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 .card img { display: block; width: min(138px, 94%); height: auto; margin: 7px auto -7px; }
-.name { font: 18px var(--sans); }
+.name { font-size: 18px; }
 .card small { font-size: 13px; white-space: nowrap; }
 .qty {
   width: min(120px, 94%);
@@ -30,22 +30,15 @@
   background: white;
   border: 1px solid var(--line);
   border-radius: 30px;
-  font-weight: 400;
 }
 .qty button { width: 44px; height: 44px; }
 
 /* Weight controls */
-.field { margin: 11px 0 22px; border: 1px solid var(--line); padding: 4px; border-radius: 13px; }
+.inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inputs label { font-weight: 500; }
+.field { margin: 11px 0 22px; }
 .field:focus-within { border-color: var(--sage); }
-.field input {
-  min-width: 0;
-  width: 100%;
-  border: none;
-  background: none;
-  font: 400 26px var(--sans);
-  text-align: center;
-  padding: 7px 0;
-}
+.field input { padding: 7px 0; }
 
 /* Results */
 aside { background: #ece8df; border-radius: 17px; padding: 20px 22px; }
@@ -53,7 +46,7 @@ aside { background: #ece8df; border-radius: 17px; padding: 20px 22px; }
 #bar div { height: 7px; }
 #rows { display: grid; gap: 12px; margin-top: 14px; }
 #rows i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; }
-strong { font: 400 24px var(--sans); letter-spacing: -.6px; text-align: right; overflow-wrap: anywhere; }
+strong { font-weight: 400; font-size: 24px; letter-spacing: -.6px; text-align: right; overflow-wrap: anywhere; }
 footer { margin-top: 15px; border-top: 1px solid #d6d1c5; padding-top: 13px; }
 footer small { display: block; margin-top: 5px; }
 
