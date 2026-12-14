@@ -10,10 +10,11 @@ import { preferences } from '../docs/shared/preferences.js';
 
 test('each menu entry has an independent directory, icon and return link', () => {
   assert.equal(new Set(tools.map(tool => tool.slug)).size, tools.length);
-  for (const { slug, title } of tools) {
+  for (const { slug, title, description } of tools) {
     const path = new URL('../docs/' + slug + '/', import.meta.url);
     const html = readFileSync(new URL('index.html', path), 'utf8');
-    assert.ok(html.includes(title));
+    assert.ok(html.includes(`<h1>${title}</h1>`), slug);
+    assert.ok(html.includes(`<p>${description}</p>`), slug);
     assert.ok(html.includes('href="../"'));
     assert.ok(existsSync(new URL('icon.webp', path)));
   }
