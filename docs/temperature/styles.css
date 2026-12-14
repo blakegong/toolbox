@@ -15,9 +15,24 @@
 .decrease button { background: #f7e9d9; }
 .increase button { background: #e6eed9; }
 [data-adjust] button:active { filter: brightness(.92); }
-.reading { min-width: 0; }
-.reading .field { background: white; height: 54px; padding: 0 8px; gap: 2px; }
-.reading input { font-size: clamp(17px, 4.8vw, 23px); text-align: center; }
+/* The label and unit must not shift the field or its numeric center. */
+.reading {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-self: stretch;
+}
+.reading label { align-self: end; margin-bottom: 8px; }
+.reading .field {
+  display: grid;
+  grid-template-columns: 1.25em minmax(0, 1fr) 1.25em;
+  background: white;
+  height: 54px;
+  margin: 0;
+  padding: 0 6px;
+  gap: 2px;
+}
+.reading input { grid-column: 2; padding: 0; font-size: clamp(17px, 4.8vw, 23px); text-align: center; }
 .reading span { font-size: 16px; }
 .pair { position: relative; }
 .pair::before {
