@@ -17,7 +17,7 @@ header {
   align-items: center;
   margin: 6px 0 18px;
 }
-header img { width: clamp(54px, 16vw, 80px); grid-row: span 2; mix-blend-mode: multiply; }
+header img { width: clamp(54px, 16vw, 80px); grid-row: span 2; }
 header h1 { font-size: clamp(23px, 6vw, 31px); line-height: 1.2; }
 header p { color: var(--muted); margin: 3px 0 0; font-size: clamp(13px, 3.6vw, 15px); }
 

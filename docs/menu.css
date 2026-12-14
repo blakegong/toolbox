@@ -6,7 +6,7 @@ h1 {
   font-size: clamp(42px, 7vw, 56px);
   margin-bottom: 30px;
 }
-h1 img { width: 1.6em; height: auto; mix-blend-mode: multiply; }
+h1 img { width: 1.6em; height: auto; }
 nav { display: grid; gap: 14px; }
 nav a {
   display: grid;
