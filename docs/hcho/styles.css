@@ -1,0 +1,28 @@
+.conditions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.conditions label { font-weight: bold; }
+.conditions small { display: block; margin-top: 5px; }
+.conditions .field {
+  width: min(52%, 250px);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 13px;
+  color: var(--muted);
+}
+.conditions input {
+  text-align: center;
+  font: bold 24px Arial, sans-serif;
+}
+.conditions button { width: 42px; height: 42px; background: #f3f4ed; }
+.conditions button:active { background: #dde4d7; }
+@media (max-width: 480px) {
+  .conditions { flex-direction: column; align-items: stretch; }
+  .conditions .field { width: 100%; }
+}

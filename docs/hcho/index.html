@@ -7,6 +7,7 @@
   <title>HCHO converter · Toolbox</title>
   <link rel="stylesheet" href="../shared/base.css">
   <link rel="stylesheet" href="../shared/converter.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main>
@@ -41,13 +42,25 @@
       </div>
       <div role="status" id="message"></div>
       <div role="status" id="announcement"></div>
-      <p class="note">Assumes 25 °C and 1 atm. The conversion depends on air temperature and pressure.</p>
+      <div class="conditions">
+        <div>
+          <label for="air-temp">Air temperature</label>
+          <small>Assumes 1 atm pressure</small>
+        </div>
+        <div class="field">
+          <button id="cooler" aria-label="Decrease temperature by 0.5 degrees Celsius">−</button>
+          <input id="air-temp" inputmode="decimal" maxlength="12" autocomplete="off" aria-describedby="degrees">
+          <span id="degrees">°C</span>
+          <button id="warmer" aria-label="Increase temperature by 0.5 degrees Celsius">+</button>
+        </div>
+      </div>
     </article>
   </main>
   <script type="module">
     import { mount } from '../shared/converter.js';
     import { hcho } from './conversion.js';
-    mount(hcho);
+    import { setup } from './conditions.js';
+    mount({ ...hcho, setup });
   </script>
 </body>
 </html>

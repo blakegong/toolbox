@@ -61,3 +61,12 @@ test('tools only recover their own values even if all cookies are visible', () =
     assert.deepEqual(preferences(slug).read(storage), { slug });
   }
 });
+
+test('air temperature changes the HCHO factor in both directions', () => {
+  const cold = { celsius: 0 };
+  const warm = { celsius: 25.5 };
+  assert.equal(hcho.forward(1000, cold).toFixed(3), '1.340');
+  assert.ok(hcho.forward(100, warm) < hcho.forward(100));
+  assert.ok(hcho.reverse(0.1, warm) > hcho.reverse(0.1));
+  assert.ok(Math.abs(hcho.reverse(hcho.forward(120, cold), cold) - 120) < 1e-9);
+});

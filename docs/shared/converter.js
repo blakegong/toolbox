@@ -3,19 +3,24 @@ import { convert } from './convert.js';
 
 export function mount(tool) {
   const preferencesStore = preferences(tool.slug);
+  const saved = preferencesStore.read();
+  let source = saved?.side === 1 ? 1 : 0;
+  const text = typeof saved?.text === 'string' ? saved.text : tool.example;
+  let options = {};
   const fields = [...document.querySelectorAll('.pair input')];
   const message = document.getElementById('message');
 
   function update(side, persist = true) {
-    const text = fields[side].value;
-    const { value, error } = convert(tool, side, text);
+    source = side;
+    const input = fields[side].value;
+    const { value, error } = convert(tool, side, input, options);
     const target = 1 - side;
     fields[target].value = value;
     fields[target].removeAttribute('aria-invalid');
-    fields[side].setAttribute('aria-invalid', String(Boolean(error)));
+    fields[side].setAttribute('aria-invalid', String(Boolean(error && !options.error)));
     message.textContent = error;
     document.getElementById('announcement').textContent = value ? value + ' ' + tool.units[target] : '';
-    if (persist && !error) preferencesStore.write({ side, text });
+    if (!error && persist) preferencesStore.write({ side, text: input, ...options });
   }
 
   fields.forEach((input, side) => {
@@ -43,8 +48,12 @@ export function mount(tool) {
     update(0);
     fields[0].focus();
   };
-  const saved = preferencesStore.read();
-  const side = saved?.side === 1 ? 1 : 0;
-  fields[side].value = typeof saved?.text === 'string' ? saved.text : tool.example;
-  update(side, false);
+  fields[source].value = text;
+  if (tool.setup) {
+    options = tool.setup(saved, next => {
+      options = next;
+      update(source);
+    });
+  }
+  update(source, false);
 }

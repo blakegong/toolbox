@@ -11,9 +11,9 @@ The old pourSettings cookie is ignored.
 ## Converters
 
 Edit either field. Only the last valid source value and its direction are saved.
-Temperature uses °F = °C × 9/5 + 32. HCHO assumes an ideal gas at 298.15 K
-and 101325 Pa with a [molar mass of 30.026 g/mol](https://webbook.nist.gov/cgi/cbook.cgi?Name=50-00-0).
-At these conditions 1000 ppb rounds to [1.23 mg/m³](https://www.cdc.gov/niosh/npg/npgd0293.html).
+Temperature uses °F = °C × 9/5 + 32. HCHO uses the selected air temperature (default 25 °C, adjustable in 0.5 °C steps)
+and assumes an ideal gas at 101325 Pa with a [molar mass of 30.026 g/mol](https://webbook.nist.gov/cgi/cbook.cgi?Name=50-00-0).
+At 25 °C and 1 atm 1000 ppb rounds to [1.23 mg/m³](https://www.cdc.gov/niosh/npg/npgd0293.html).
 Measurements taken under different conditions may require a different factor.
 
 ## Splitter
