@@ -12,5 +12,6 @@ export function convert(tool, side, text, options = {}) {
   }
   const result = side === 0 ? tool.forward(number, options) : tool.reverse(number, options);
   if (!Number.isFinite(result)) return { value: '', error: 'Value is too large.' };
-  return { value: String(Number(result.toPrecision(8))), error: '' };
+  const rounded = result.toFixed(2);
+  return { value: rounded === '-0.00' ? '0.00' : rounded, error: '' };
 }

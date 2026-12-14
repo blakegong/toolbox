@@ -20,21 +20,21 @@ test('each menu entry has an independent directory, icon and return link', () =>
 
 test('HCHO at 25 °C and 1 atm matches the NIOSH rounded value of 1.23 mg/m³ per ppm', () => {
   assert.equal(hcho.forward(1000).toFixed(2), '1.23');
-  assert.equal(convert(hcho, 0, '0').value, '0');
+  assert.equal(convert(hcho, 0, '0').value, '0.00');
   assert.ok(convert(hcho, 1, '-0.1').error);
   assert.ok(Math.abs(hcho.reverse(0.1) - 81.49) < 0.02);
   for (const ppb of [0.001, 20, 100, 500]) {
-    const result = convert(hcho, 0, String(ppb));
-    assert.ok(Math.abs(Number(convert(hcho, 1, result.value).value) - ppb) < 0.0001);
+    const result = hcho.forward(ppb);
+    assert.ok(Math.abs(hcho.reverse(result) - ppb) < 0.0001);
   }
 });
 
 test('temperature converts either direction including negative numbers', () => {
   for (const [c, f] of [['0', '32'], ['100', '212'], ['-40', '-40'], ['20.5', '68.9']]) {
-    assert.equal(convert(temperature, 0, c).value, f);
-    assert.equal(convert(temperature, 1, f).value, c);
+    assert.equal(convert(temperature, 0, c).value, Number(f).toFixed(2));
+    assert.equal(convert(temperature, 1, f).value, Number(c).toFixed(2));
   }
-  assert.equal(convert(temperature, 0, '−2,5').value, '27.5');
+  assert.equal(convert(temperature, 0, '−2,5').value, '27.50');
 });
 
 test('empty and invalid fields never produce misleading results', () => {
@@ -74,4 +74,11 @@ test('air temperature changes the HCHO factor in both directions', () => {
 test('current pages include current dependency hashes', async () => {
   const { versionModules } = await import('../scripts/version-modules.js');
   assert.deepEqual(versionModules(), [], 'Run node scripts/version-modules.js after editing converters');
+});
+
+test('two decimal places in both directions, without rounding the source', () => {
+  assert.equal(convert(hcho, 0, '40').value, '0.05');
+  assert.equal(convert(hcho, 1, '0.04908').value, '39.99');
+  assert.equal(convert(temperature, 1, '33').value, '0.56');
+  assert.equal(convert(temperature, 1, '31.999').value, '0.00');
 });

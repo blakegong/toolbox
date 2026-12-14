@@ -31,10 +31,13 @@ test('half-degree buttons preserve the edited concentration and reload scoped pr
   t.after(() => { delete globalThis.document; });
   const { fields, elements } = loadPage();
   assert.equal(elements['air-temp'].value, '25');
+  // Choose a concentration that crosses a rounding boundary with half a degree.
+  fields[0].value = '10000';
+  fields[0].input();
   const initial = fields[1].value;
   elements.warmer.onclick();
   assert.equal(elements['air-temp'].value, '25.5');
-  assert.equal(fields[0].value, '100');
+  assert.equal(fields[0].value, '10000');
   assert.ok(Number(fields[1].value) < Number(initial));
   fields[1].value = '0.1';
   fields[1].input();
@@ -60,9 +63,9 @@ test('presets select ppb, respect air temperature and deselect on custom input',
   presets[0].onclick();
   assert.deepEqual(selected(), ['true', 'false']);
   assert.equal(fields[0].value, '40');
-  const start = Number(fields[1].value);
+  assert.equal(fields[1].value, '0.05');
   elements.warmer.onclick();
-  assert.ok(Number(fields[1].value) < start);
+  assert.equal(fields[1].value, '0.05');
   const saved = document.cookie.split(';')[0];
   presets[1].onclick();
   assert.equal(fields[0].value, '100');

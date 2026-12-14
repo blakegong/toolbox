@@ -1,6 +1,6 @@
 import { bindShortcuts } from './shortcuts.js?v=d6e6293bc618';
 import { preferences } from './preferences.js?v=2a22d1ffe98d';
-import { convert } from './convert.js?v=316aa531be0d';
+import { convert } from './convert.js?v=bbad784b6fa6';
 
 export function mount(tool) {
   const preferencesStore = preferences(tool.slug);
