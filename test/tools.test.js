@@ -76,5 +76,15 @@ test('unit-specific decimal places in both directions, without rounding the sour
   assert.equal(convert(hcho, 0, '40').value, '0.04909');
   assert.equal(convert(hcho, 1, '0.04908').value, '40.0');
   assert.equal(convert(temperature, 1, '33').value, '0.6');
-  assert.equal(convert(temperature, 1, '31.999').value, '0.0');
+  assert.equal(convert(temperature, 1, '32').value, '0.0');
+});
+
+test('small nonzero results show the display limit without losing the value', () => {
+  const tiny = convert(hcho, 0, '0.001');
+  assert.equal(tiny.value, '<0.00001');
+  assert.equal(tiny.number, hcho.forward(0.001));
+  assert.equal(convert(hcho, 1, '0.000001').value, '<0.1');
+  assert.equal(convert(temperature, 1, '31.999').value, '>−0.1');
+  assert.equal(convert(temperature, 1, '32.001').value, '<0.1');
+  assert.equal(convert(hcho, 0, '0').value, '0.00000');
 });

@@ -2,57 +2,48 @@
 
 [Menu](https://blakegong.github.io/toolbox/) · [Splitter](https://blakegong.github.io/toolbox/splitter/) · [HCHO](https://blakegong.github.io/toolbox/hcho/) · [Temperature](https://blakegong.github.io/toolbox/temperature/)
 
-Each tool has a directory under `docs/` and an entry in [the menu catalog](docs/catalog.js).
-Use a stable slug for the folder, URL and preferences. Add an index.html and
-a 300 × 230 icon.webp. Shared CSS, converter controls and preferences live
-in `docs/shared/`. Each tool saves its inputs under `toolbox.<slug>` in localStorage.
+Static HTML, CSS and ES modules. Each tool saves inputs under its own
+`toolbox.<slug>` localStorage key. Calculations also work with storage disabled.
 
-## Converters
+## Run and test
 
-Edit either field. Only the last valid source value and its direction are saved.
-Temperature uses °F = °C × 9/5 + 32. HCHO uses the selected air temperature (default 25 °C, adjustable in 0.5 °C steps)
-and assumes an ideal gas at 101325 Pa with a [molar mass of 30.026 g/mol](https://webbook.nist.gov/cgi/cbook.cgi?Name=50-00-0).
-At 25 °C and 1 atm 1000 ppb rounds to [1.23 mg/m³](https://www.cdc.gov/niosh/npg/npgd0293.html).
-Measurements taken under different conditions may require a different factor.
-
-## Splitter
-
-Splitter divides espresso among cups in proportion to their capacities.
-Each cup gets the liquid weight times its capacity divided by the total selected
-capacity. The final ratio is 1 to total capacity in ml divided by dose in grams.
-The ratio assumes every cup is filled to its stated capacity. Individual weights
-are rounded to 0.1 g for display, so their sum can differ slightly from the input.
-
-## Manage cups
-
-Edit [the catalog](docs/splitter/js/cups.js). Each record defines one selectable type.
-For example, to add a 180 ml mug, add this line inside the array and place a
-square transparent illustration at `docs/splitter/cups/mug.webp`.
-
-```js
-{ id: 'mug', name: 'Mug', ml: 180, color: '#9caa90' },
-```
-
-- Keep IDs unique, lowercase and stable. The image filename and saved quantities use the ID.
-- Change the name, capacity or color in place. Reorder records to change display order.
-- Add `selected: true` for a cup selected on first visit.
-- To retire a cup, remove the record and its image. Avoid recycling an old ID.
-
-## Develop and deploy
-
-No build step, dependencies or external services are required. Use Node 22+
-for tests and a local HTTP server for ES modules.
+Use Node 22+ and Python 3. No package installation is required.
 
 ```sh
-node scripts/version-modules.js  # refresh script and stylesheet hashes before committing
+node scripts/version-modules.js
 node --test
-python3 -m http.server 8080 --directory docs
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open http://localhost:8080/ and verify the illustrations, selection, quantity
-buttons and half-gram controls. Reload to check saved values.
-If browser storage is unavailable, the tools still work without saving.
+Open [Toolbox](http://127.0.0.1:8080/docs/) to try it.
+Open [browser checks](http://127.0.0.1:8080/test-support/browser.html)
+on a disposable local origin to exercise the pages in a phone-width frame.
+The checks temporarily clear the three tool keys and restore them on completion.
 
-For GitHub Pages, select **Settings → Pages → Deploy from a branch → main → /docs**
-and save. Only files under `docs/` belong on the public site. Keep all links
-relative so the app works under the repository path.
+## Add a tool or cup
+
+- Add a directory under `docs/` with `index.html`, a 300 × 230 `icon.webp`
+  and any tool-specific code. Register its slug, title and description in
+  [catalog.js](docs/catalog.js). Use relative links and link back to `../`.
+- Add a record to [cups.js](docs/splitter/js/cups.js) and a matching square
+  illustration, such as `docs/splitter/cups/mug.webp`. Keep IDs stable when
+  renaming or reordering. Add `selected: true` to select a cup on first visit.
+
+```js
+{ id: 'mug', name: 'Mug', ml: 180, color: '#9caa90' }
+```
+
+## Publish
+
+Run the first two commands again before committing. Include the updated import
+hashes so browsers refresh changed scripts and styles. GitHub Pages publishes
+`main` → `/docs`. Check the Pages deployment and open the affected direct links.
+
+## Calculation notes
+
+Splitter divides by capacity and reports total selected ml per gram of dose.
+Per-cup weights round independently to 0.1 g.
+
+HCHO uses the ideal gas law at the selected temperature and 1 atm with
+[NIST's molar mass](https://webbook.nist.gov/cgi/cbook.cgi?Name=50-00-0).
+At 25 °C, 1000 ppb rounds to [1.23 mg/m³](https://www.cdc.gov/niosh/npg/npgd0293.html).

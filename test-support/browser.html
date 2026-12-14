@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Toolbox browser checks</title>
+<pre>Running…</pre>
+<iframe width="375" height="812" title="Test page"></iframe>
+<script type="module">
+  const frame = document.querySelector('iframe');
+  const log = document.querySelector('pre');
+  let page;
+  const find = selector => page.querySelector(selector);
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  function input(id, value) {
+    const field = find(id);
+    field.value = value;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  async function open(tool) {
+    await new Promise(resolve => {
+      frame.onload = resolve;
+      frame.src = '../docs/' + tool;
+    });
+    page = frame.contentDocument;
+    check(page.documentElement.scrollWidth <= frame.clientWidth, 'Overflow on ' + tool);
+  }
+
+  // Run on a disposable local origin, never on the published site.
+  const keys = ['splitter', 'temperature', 'hcho'].map(name => 'toolbox.' + name);
+  const saved = keys.map(key => localStorage.getItem(key));
+  try {
+    keys.forEach(key => localStorage.removeItem(key));
+    await open('');
+    check(page.querySelectorAll('nav a').length === 3, 'Menu');
+    await open('splitter/');
+    check(find('#ratio').textContent === '1:11.8', 'Default split');
+    find('#weight').parentElement.querySelector('.plus').click();
+    await open('splitter/');
+    check(find('#weight').value === '40.5', 'Splitter reload');
+
+    await open('hcho/');
+    find('[data-ppb="40"]').click();
+    check(find('#second').value === '0.04909', 'Preset');
+    find('#warmer').click();
+    check(find('#second').value === '0.04901', 'Air temperature');
+    input('#second', '0.1');
+    const before = Number(find('#first').value);
+    find('#cooler').click();
+    check(Number(find('#first').value) < before, 'Reverse conversion');
+    await open('hcho/');
+    check(find('#second').value === '0.1' && find('#air-temp').value === '25', 'HCHO reload');
+    input('#first', '0.001');
+    check(find('#second').value === '<0.00001', 'Small concentration');
+
+    await open('temperature/');
+    const buttons = page.querySelectorAll('[data-adjust] button');
+    check(buttons.length === 16, 'Temperature buttons');
+    for (const button of buttons) {
+      const id = '#' + button.parentElement.dataset.adjust;
+      input(id, '20,5');
+      button.click();
+      check(Number(find(id).value) === 20.5 + Number(button.textContent.replace('−', '-')), 'Step ' + id);
+    }
+    input('#second', '31.999');
+    find('.increase button').click();
+    check(find('#first').value === '1', 'Step from a tiny result');
+    find('#reset').click();
+    find('.decrease button:last-child').click();
+    await open('temperature/');
+    check(find('#second').value === '-58.0', 'Temperature reload');
+    log.textContent = 'Passed all browser checks';
+  } catch (error) {
+    log.textContent = 'Failed: ' + error.message;
+    throw error;
+  } finally {
+    keys.forEach((key, i) => saved[i] === null ? localStorage.removeItem(key) : localStorage.setItem(key, saved[i]));
+  }
+</script>

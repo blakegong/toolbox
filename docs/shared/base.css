@@ -11,7 +11,17 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px var(--sans); }
 main { width: min(800px, 95%); margin: clamp(12px, 3vh, 36px) auto; }
-header { text-align: center; }
+header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  margin: 6px 0 18px;
+}
+header img { width: clamp(54px, 16vw, 80px); grid-row: span 2; mix-blend-mode: multiply; }
+header h1 { justify-content: start; font-size: clamp(23px, 6vw, 31px); line-height: 1.2; }
+header p { margin: 3px 0 0; font-size: clamp(13px, 3.6vw, 15px); }
+
 h1 {
   display: flex;
   align-items: center;
@@ -60,7 +70,7 @@ button:enabled:hover { color: #354232; }
   article { padding: 18px; }
 }
 
-header img { width: 106px; display: block; margin: 0 auto 6px; mix-blend-mode: multiply; }
+
 #reset { min-height: 40px; color: #53634e; }
 input, output, button { font-variant-numeric: tabular-nums; }
 .card:has(:checked), .presets button[aria-pressed="true"] {
@@ -77,6 +87,5 @@ input, output, button { font-variant-numeric: tabular-nums; }
 }
 .inputs .field button:active, .conditions .field button:active { background: #dde4d7; }
 @media (max-width: 540px) {
-  header img { width: 84px; }
-  p { margin-bottom: 17px; }
+  header { margin: 3px 0 14px; gap: 0 8px; }
 }

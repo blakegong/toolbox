@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
   <title>HCHO converter · Toolbox</title>
-  <link rel="stylesheet" href="../shared/base.css?v=6425f6193d44">
+  <link rel="stylesheet" href="../shared/base.css?v=bff37c371aad">
   <link rel="stylesheet" href="../shared/converter.css?v=2c5aaaf09489">
   <link rel="stylesheet" href="./styles.css?v=a6307c247b8c">
 </head>
@@ -61,11 +61,6 @@
       </div>
     </article>
   </main>
-  <script type="module">
-    import { mount } from '../shared/converter.js?v=5fe9b0160c68';
-    import { hcho } from './conversion.js?v=3b781aeeaee1';
-    import { setup } from './conditions.js?v=82d480637e07';
-    mount({ ...hcho, setup });
-  </script>
+  <script type="module" src="./app.js?v=05799385bf8e"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // Update local import URLs from the leaves up. A dependency change also
 // invalidates its parents, including the entry points in the HTML.
+import { tools } from '../docs/catalog.js';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, relative } from 'node:path';
@@ -26,7 +27,8 @@ export function versionModules(write = false) {
     hashes.set(file, hash);
     return hash;
   }
-  for (const page of ['', 'splitter', 'hcho', 'temperature']) visit(resolve(root, page, 'index.html'));
+  visit(resolve(root, 'index.html'));
+  for (const { slug } of tools) visit(resolve(root, slug, 'index.html'));
   return changed;
 }
 

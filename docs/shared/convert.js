@@ -12,6 +12,11 @@ export function convert(tool, side, text, options = {}) {
   }
   const result = side === 0 ? tool.forward(number, options) : tool.reverse(number, options);
   if (!Number.isFinite(result)) return { value: '', error: 'Value is too large.' };
-  const rounded = result.toFixed(tool.decimals[1 - side]);
-  return { value: Number(rounded) === 0 ? rounded.replace('-', '') : rounded, error: '' };
+  const digits = tool.decimals[1 - side];
+  const rounded = result.toFixed(digits);
+  if (result !== 0 && Number(rounded) === 0) {
+    const limit = (10 ** -digits).toFixed(digits);
+    return { value: result > 0 ? '<' + limit : '>−' + limit, number: result, error: '' };
+  }
+  return { value: rounded, number: result, error: '' };
 }
