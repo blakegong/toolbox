@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { tools } from '../docs/catalog.js';
+import { hcho } from '../docs/hcho/conversion.js';
+import { temperature } from '../docs/temperature/conversion.js';
+import { convert } from '../docs/shared/convert.js';
+import { preferences } from '../docs/shared/preferences.js';
+
+test('each menu entry has an independent directory, icon and return link', () => {
+  assert.equal(new Set(tools.map(tool => tool.slug)).size, tools.length);
+  for (const { slug, title } of tools) {
+    const path = new URL('../docs/' + slug + '/', import.meta.url);
+    const html = readFileSync(new URL('index.html', path), 'utf8');
+    assert.ok(html.includes(title));
+    assert.ok(html.includes('href="../"'));
+    assert.ok(existsSync(new URL('icon.webp', path)));
+  }
+});
+
+test('HCHO at 25 °C and 1 atm matches the NIOSH rounded value of 1.23 mg/m³ per ppm', () => {
+  assert.equal(hcho.forward(1000).toFixed(2), '1.23');
+  assert.equal(convert(hcho, 0, '0').value, '0');
+  assert.ok(convert(hcho, 1, '-0.1').error);
+  assert.ok(Math.abs(hcho.reverse(0.1) - 81.49) < 0.02);
+  for (const ppb of [0.001, 20, 100, 500]) {
+    const result = convert(hcho, 0, String(ppb));
+    assert.ok(Math.abs(Number(convert(hcho, 1, result.value).value) - ppb) < 0.0001);
+  }
+});
+
+test('temperature converts either direction including negative numbers', () => {
+  for (const [c, f] of [['0', '32'], ['100', '212'], ['-40', '-40'], ['20.5', '68.9']]) {
+    assert.equal(convert(temperature, 0, c).value, f);
+    assert.equal(convert(temperature, 1, f).value, c);
+  }
+  assert.equal(convert(temperature, 0, '−2,5').value, '27.5');
+});
+
+test('empty and invalid fields never produce misleading results', () => {
+  for (const tool of [hcho, temperature]) {
+    assert.deepEqual(convert(tool, 0, ''), { value: '', error: '' });
+    for (const bad of ['1.2.3', 'Infinity', '0x10', '1e500']) {
+      assert.ok(convert(tool, 1, bad).error);
+    }
+  }
+});
+
+test('tools only recover their own values even if all cookies are visible', () => {
+  const jar = [];
+  const storage = {
+    set cookie(value) { jar.push(value); },
+    get cookie() { return jar.map(value => value.split(';')[0]).join('; '); },
+  };
+  for (const { slug } of tools) {
+    preferences(slug).write({ slug }, storage);
+    assert.ok(jar.at(-1).startsWith('toolbox.' + slug + '.v1='));
+    assert.ok(jar.at(-1).includes('/' + slug + '/;'));
+  }
+  for (const { slug } of tools) {
+    assert.deepEqual(preferences(slug).read(storage), { slug });
+  }
+});

@@ -1,0 +1,35 @@
+main { width: min(680px, 93%); }
+header img { width: 112px; display: block; margin: 0 auto 8px; mix-blend-mode: multiply; }
+.pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 14px; margin-top: 22px; }
+.pair label { display: block; cursor: text; font-size: 14px; color: var(--muted); }
+.pair .field {
+  border: 1px solid var(--line);
+  background: #faf9f5;
+  border-radius: 14px;
+  padding: 0 13px;
+  margin-top: 8px;
+  height: 64px;
+  color: var(--muted);
+}
+.field:focus-within { outline: 2px solid var(--sage); background: #f7f8f2; }
+.field input {
+  font: 26px Georgia, serif;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+}
+.field button { width: 36px; height: 40px; flex: none; background: #ebeee5; border-radius: 10px; }
+.arrow { color: var(--sage); font-size: 24px; line-height: 64px; }
+#message { color: #95442c; font-size: 14px; }
+#message:not(:empty) { margin-top: 12px; }
+#announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.note { margin: 22px 0 0; border-top: 1px solid var(--line); padding-top: 16px; line-height: 1.5; font-size: 14px; }
+#reset { min-height: 36px; }
+@media (max-width: 620px) {
+  .pair { grid-template-columns: 1fr; gap: 0; margin-top: 14px; }
+  .arrow { justify-self: center; transform: rotate(90deg); line-height: 32px; }
+  header img { width: 90px; }
+}

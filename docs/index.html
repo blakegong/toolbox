@@ -4,80 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="Divide espresso by cup capacity and calculate the final coffee ratio.">
-  <title>Pour Split</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./js/app.js"></script>
+  <title>Toolbox</title>
+  <link rel="stylesheet" href="./shared/base.css">
+  <link rel="stylesheet" href="./menu.css">
 </head>
 <body>
   <main>
-    <header>
-      <h1>
-        <svg aria-hidden="true" width="38" height="40" viewBox="0 0 40 40" fill="none"
-             stroke="#778770" stroke-width="2" stroke-linecap="round">
-          <path d="M5 16H30Q30 33 18 33T5 16M30 18C40 16 38 28 28 27M4 36H32M14 12C17 8 10 7 14 3M22 12C25 8 18 7 22 3"/>
-        </svg>
-        Pour Split
-      </h1>
-      <p>Split your pour in proportion to each cup’s size.</p>
-    </header>
-    <article>
-      <noscript>Enable JavaScript to calculate your split.</noscript>
-      <div class="line">
-        <h2 id="selection">Select cups</h2>
-        <button id="reset">↺ Reset</button>
-      </div>
-      <section id="cups" aria-labelledby="selection"></section>
-      <div class="inputs">
-        <div>
-          <label for="weight">Liquid weight</label>
-          <div class="field">
-            <button class="minus">−</button>
-            <input inputmode="decimal" id="weight" placeholder="0" aria-describedby="unit">
-            <span id="unit">g</span>
-            <button class="plus">+</button>
-          </div>
-        </div>
-        <div>
-          <label for="dose">Coffee dose</label>
-          <div class="field">
-            <button class="minus">−</button>
-            <input inputmode="decimal" id="dose" placeholder="22" aria-describedby="unit">
-            <span>g</span>
-            <button class="plus">+</button>
-          </div>
-        </div>
-      </div>
-      <aside aria-live="polite" aria-atomic="true">
-        <div class="line"><h2>Your split</h2><small id="count"></small></div>
-        <div id="bar" aria-hidden="true"></div>
-        <div id="rows"></div>
-        <footer class="line">
-          <div><h2>Final ratio</h2><small id="detail"></small></div>
-          <strong id="ratio"></strong>
-        </footer>
-      </aside>
-    </article>
+    <h1>
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#899a78"
+           stroke-width="2.6" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 12V9Q15 6 18 6H26Q29 6 29 9V12M5 22V34Q5 38 9 38H35Q39 38 39 34V22"/>
+        <path d="M19 23H3L5 15Q6 12 9 12H35Q38 12 39 15L41 23H25"/>
+        <rect x="19" y="20" width="6" height="8" rx="1"/>
+      </svg>
+      Toolbox
+    </h1>
+    <nav aria-label="Tools" id="tools"></nav>
+    <noscript>Enable JavaScript to use the tools.</noscript>
   </main>
-  <template id="cup-template">
-    <div class="card">
-      <label>
-        <input type="checkbox">
-        <img width="138" height="138" alt="">
-        <span class="name"></span> <small></small>
-      </label>
-      <div class="qty">
-        <button class="minus">−</button>
-        <output></output>
-        <button class="plus">+</button>
-      </div>
-    </div>
-  </template>
-  <template id="row-template">
-    <div class="line">
-      <div><i aria-hidden="true"></i><span class="label"></span></div>
-      <strong></strong>
-    </div>
-  </template>
+  <script type="module" src="./menu.js"></script>
 </body>
 </html>

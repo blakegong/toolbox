@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { cups } from '../docs/js/cups.js';
-import { calculate, adjust, grams } from '../docs/js/calculator.js';
-import { defaults, save, restore } from '../docs/js/settings.js';
+import { cups } from '../docs/splitter/js/cups.js';
+import { calculate, adjust, grams } from '../docs/splitter/js/calculator.js';
+import { defaults, save, restore } from '../docs/splitter/js/settings.js';
 
 test('catalog has stable unique IDs and matching illustrations', () => {
   assert.equal(new Set(cups.map(cup => cup.id)).size, cups.length);
@@ -11,7 +11,7 @@ test('catalog has stable unique IDs and matching illustrations', () => {
     assert.match(cup.id, /^[a-z][a-z0-9-]*$/);
     assert.ok(cup.name && Number.isFinite(cup.ml) && cup.ml > 0);
     assert.match(cup.color, /^#[a-f0-9]{6}$/i);
-    assert.ok(existsSync(new URL('../docs/cups/' + cup.id + '.webp', import.meta.url)));
+    assert.ok(existsSync(new URL('../docs/splitter/cups/' + cup.id + '.webp', import.meta.url)));
   }
 });
 
@@ -63,10 +63,10 @@ test('saved selections survive catalog additions and reordering', () => {
   assert.equal(loaded.weight, '40.5');
 });
 
-test('legacy, damaged and blocked cookies', () => {
+test('ignored legacy, damaged and blocked cookies', () => {
   const catalog = [{ id: 'glass' }, { id: 'acme' }];
   const cookie = 'pourSettings=' + encodeURIComponent(JSON.stringify({ qty: [2, 0, 0, 1] }));
-  assert.deepEqual(restore(catalog, { cookie }).quantities, { glass: 1, acme: 2 });
+  assert.deepEqual(restore(catalog, { cookie }).quantities, { glass: 0, acme: 0 });
   assert.deepEqual(restore(sample, { cookie: 'pourSettings=%' }), defaults(sample));
   const blocked = { set cookie(value) { throw new Error('blocked'); } };
   assert.doesNotThrow(() => save(defaults(sample), blocked));

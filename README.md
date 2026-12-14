@@ -1,6 +1,24 @@
 # Toolbox
 
-Pour Split divides espresso among cups in proportion to their capacities.
+[Menu](https://blakegong.github.io/toolbox/) · [Splitter](https://blakegong.github.io/toolbox/splitter/) · [HCHO](https://blakegong.github.io/toolbox/hcho/) · [Temperature](https://blakegong.github.io/toolbox/temperature/)
+
+Each tool has a directory under `docs/` and an entry in [the menu catalog](docs/catalog.js).
+Use a stable slug for the folder, URL and preferences. Add an index.html and
+a 300 × 230 icon.webp. Shared CSS, converter controls and cookie handling live
+in `docs/shared/`. Preferences use `toolbox.<slug>.v1` and the tool's URL path.
+The old pourSettings cookie is ignored.
+
+## Converters
+
+Edit either field. Only the last valid source value and its direction are saved.
+Temperature uses °F = °C × 9/5 + 32. HCHO assumes an ideal gas at 298.15 K
+and 101325 Pa with a [molar mass of 30.026 g/mol](https://webbook.nist.gov/cgi/cbook.cgi?Name=50-00-0).
+At these conditions 1000 ppb rounds to [1.23 mg/m³](https://www.cdc.gov/niosh/npg/npgd0293.html).
+Measurements taken under different conditions may require a different factor.
+
+## Splitter
+
+Splitter divides espresso among cups in proportion to their capacities.
 Each cup gets the liquid weight times its capacity divided by the total selected
 capacity. The final ratio is 1 to total capacity in ml divided by dose in grams.
 The ratio assumes every cup is filled to its stated capacity. Individual weights
@@ -8,9 +26,9 @@ are rounded to 0.1 g for display, so their sum can differ slightly from the inpu
 
 ## Manage cups
 
-Edit [the catalog](docs/js/cups.js). Each record defines one selectable type.
+Edit [the catalog](docs/splitter/js/cups.js). Each record defines one selectable type.
 For example, to add a 180 ml mug, add this line inside the array and place a
-square transparent illustration at `docs/cups/mug.webp`.
+square transparent illustration at `docs/splitter/cups/mug.webp`.
 
 ```js
 { id: 'mug', name: 'Mug', ml: 180, color: '#9caa90' },
