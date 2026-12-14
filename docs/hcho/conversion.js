@@ -10,6 +10,7 @@ export const hcho = {
   slug: 'hcho',
   labels: ['Parts per billion', 'Milligrams per cubic metre'],
   units: ['ppb', 'mg/m³'],
+  decimals: [1, 5],
   example: '100',
   forward: (value, options) => value * factor(options),
   reverse: (value, options) => value / factor(options),

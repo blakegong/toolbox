@@ -63,9 +63,9 @@ test('presets select ppb, respect air temperature and deselect on custom input',
   presets[0].onclick();
   assert.deepEqual(selected(), ['true', 'false']);
   assert.equal(fields[0].value, '40');
-  assert.equal(fields[1].value, '0.05');
+  assert.equal(fields[1].value, '0.04909');
   elements.warmer.onclick();
-  assert.equal(fields[1].value, '0.05');
+  assert.equal(fields[1].value, '0.04901');
   const saved = document.cookie.split(';')[0];
   presets[1].onclick();
   assert.equal(fields[0].value, '100');

@@ -1,4 +1,4 @@
-import { DEFAULT_TEMP } from './conversion.js?v=21ab125d3b33';
+import { DEFAULT_TEMP } from './conversion.js?v=3b781aeeaee1';
 
 const STEP = 0.5;
 const valid = value => Number.isFinite(value) && value > -273.15;

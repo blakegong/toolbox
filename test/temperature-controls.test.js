@@ -42,12 +42,12 @@ test('all 16 buttons modify their own unit, convert and persist', t => {
       const expected = 20.5 + (index % 2 ? 1 : -1) * [1, 5, 10, 50][i];
       assert.equal(Number(fields[side].value), expected);
       const convert = side === 0 ? temperature.forward : temperature.reverse;
-      assert.equal(fields[1 - side].value, convert(expected).toFixed(2));
+      assert.equal(fields[1 - side].value, convert(expected).toFixed(1));
     }
   }
   elements.reset.onclick();
   groups[0].buttons[3].onclick();
   assert.equal(fields[0].value, '-50');
-  assert.equal(fields[1].value, '-58.00');
+  assert.equal(fields[1].value, '-58.0');
   assert.equal(loadPage(document.cookie.split(';')[0]).fields[0].value, '-50');
 });
