@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mount } from '../docs/shared/converter.js';
-import { setup } from '../docs/hcho/conditions.js';
-import { hcho } from '../docs/hcho/conversion.js';
+import { readFileSync } from 'node:fs';
+
+// Exercise the same versioned module URLs that a fresh page requests.
+const page = new URL('../docs/hcho/index.html', import.meta.url);
+const html = readFileSync(page, 'utf8');
+const modules = [...html.matchAll(/from '([^']+)'/g)].map(match => new URL(match[1], page));
+const [{ mount }, { hcho }, { setup }] = await Promise.all(modules.map(url => import(url)));
 
 function loadPage(cookie = '') {
   const fields = [0, 1].map(() => ({

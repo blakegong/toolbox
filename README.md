@@ -45,6 +45,7 @@ No build step, dependencies or external services are required. Use Node 22+
 for tests and a local HTTP server for ES modules.
 
 ```sh
+node scripts/version-modules.js  # refresh converter import hashes before committing
 node --test
 python3 -m http.server 8080 --directory docs
 ```

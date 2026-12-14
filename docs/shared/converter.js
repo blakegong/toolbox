@@ -1,5 +1,5 @@
-import { preferences } from './preferences.js';
-import { convert } from './convert.js';
+import { preferences } from './preferences.js?v=2a22d1ffe98d';
+import { convert } from './convert.js?v=316aa531be0d';
 
 export function mount(tool) {
   const preferencesStore = preferences(tool.slug);
