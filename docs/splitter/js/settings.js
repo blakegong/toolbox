@@ -1,4 +1,4 @@
-import { preferences } from '../../shared/preferences.js?v=2a22d1ffe98d';
+import { preferences } from '../../shared/preferences.js?v=5a1cbf21d7db';
 import { grams } from './calculator.js?v=e0402d030b6f';
 
 const settings = preferences('splitter');
@@ -11,9 +11,9 @@ export function defaults(cups, reset = false) {
   };
 }
 
-export function restore(cups, storage = document) {
+export function restore(cups) {
   const state = defaults(cups);
-  const saved = settings.read(storage);
+  const saved = settings.read();
   const counts = saved?.quantities;
   if (!counts || typeof counts !== 'object' || Array.isArray(counts)) return state;
   for (const { id } of cups) {

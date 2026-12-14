@@ -1,3 +1,4 @@
+import { mockStorage } from '../test-support/storage.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,7 +8,7 @@ const html = readFileSync(page, 'utf8');
 const modules = [...html.matchAll(/from '([^']+)'/g)].map(match => new URL(match[1], page));
 const [{ mount }, { temperature }] = await Promise.all(modules.map(url => import(url)));
 
-function loadPage(cookie = '') {
+function loadPage() {
   const fields = ['first', 'second'].map(id => ({
     id, labels: [{}], nextElementSibling: {},
     addEventListener(key, callback) { this[key] = callback; },
@@ -20,7 +21,6 @@ function loadPage(cookie = '') {
     }));
   const elements = {};
   globalThis.document = {
-    cookie,
     querySelectorAll: key => ({ '.pair input': fields, '[data-adjust]': groups })[key] ?? [],
     getElementById: id => elements[id] ??= {},
     createElement: () => ({ setAttribute() {} }),
@@ -30,6 +30,7 @@ function loadPage(cookie = '') {
 }
 
 test('all 16 buttons modify their own unit, convert and persist', t => {
+  mockStorage(t);
   t.after(() => { delete globalThis.document; });
   const { fields, groups, elements } = loadPage();
   assert.equal(groups.length, 4);
@@ -49,5 +50,5 @@ test('all 16 buttons modify their own unit, convert and persist', t => {
   groups[0].buttons[3].onclick();
   assert.equal(fields[0].value, '-50');
   assert.equal(fields[1].value, '-58.0');
-  assert.equal(loadPage(document.cookie.split(';')[0]).fields[0].value, '-50');
+  assert.equal(loadPage().fields[0].value, '-50');
 });

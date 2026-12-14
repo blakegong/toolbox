@@ -1,3 +1,4 @@
+import { mockStorage } from '../test-support/storage.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -46,19 +47,14 @@ test('empty and invalid fields never produce misleading results', () => {
   }
 });
 
-test('tools only recover their own values even if all cookies are visible', () => {
-  const jar = [];
-  const storage = {
-    set cookie(value) { jar.push(value); },
-    get cookie() { return jar.map(value => value.split(';')[0]).join('; '); },
-  };
+test('each tool has its own localStorage key', t => {
+  const data = mockStorage(t);
   for (const { slug } of tools) {
-    preferences(slug).write({ slug }, storage);
-    assert.ok(jar.at(-1).startsWith('toolbox.' + slug + '.v1='));
-    assert.ok(jar.at(-1).includes('/' + slug + '/;'));
+    preferences(slug).write({ slug });
+    assert.equal(data.get('toolbox.' + slug), JSON.stringify({ slug }));
   }
   for (const { slug } of tools) {
-    assert.deepEqual(preferences(slug).read(storage), { slug });
+    assert.deepEqual(preferences(slug).read(), { slug });
   }
 });
 

@@ -1,3 +1,4 @@
+import { mockStorage } from '../test-support/storage.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ const html = readFileSync(page, 'utf8');
 const modules = [...html.matchAll(/from '([^']+)'/g)].map(match => new URL(match[1], page));
 const [{ mount }, { hcho }, { setup }] = await Promise.all(modules.map(url => import(url)));
 
-function loadPage(cookie = '') {
+function loadPage() {
   const fields = [0, 1].map(() => ({
     labels: [{}], nextElementSibling: {},
     addEventListener(key, callback) { this[key] = callback; },
@@ -20,7 +21,7 @@ function loadPage(cookie = '') {
     setAttribute(key, value) { this[key] = value; },
   }));
   globalThis.document = {
-    cookie, querySelectorAll: selector => ({ ".pair input": fields, "[data-ppb]": presets })[selector] ?? [],
+    querySelectorAll: selector => ({ ".pair input": fields, "[data-ppb]": presets })[selector] ?? [],
     getElementById: id => elements[id] ??= {},
   };
   mount({ ...hcho, setup });
@@ -28,6 +29,7 @@ function loadPage(cookie = '') {
 }
 
 test('half-degree buttons preserve the edited concentration and reload scoped preferences', t => {
+  mockStorage(t);
   t.after(() => { delete globalThis.document; });
   const { fields, elements } = loadPage();
   assert.equal(elements['air-temp'].value, '25');
@@ -46,8 +48,7 @@ test('half-degree buttons preserve the edited concentration and reload scoped pr
   elements.cooler.onclick();
   assert.equal(fields[1].value, '0.1');
   assert.ok(Number(fields[0].value) < Number(before));
-  assert.match(document.cookie, /^toolbox\.hcho\.v1=.*; Path=.*\/hcho\/;/);
-  const restored = loadPage(document.cookie.split(';')[0]);
+  const restored = loadPage();
   assert.equal(restored.elements['air-temp'].value, '24.5');
   assert.equal(restored.fields[1].value, '0.1');
   restored.elements.reset.onclick();
@@ -56,6 +57,7 @@ test('half-degree buttons preserve the edited concentration and reload scoped pr
 });
 
 test('presets select ppb, respect air temperature and deselect on custom input', t => {
+  mockStorage(t);
   t.after(() => { delete globalThis.document; });
   const { fields, elements, presets } = loadPage();
   const selected = () => presets.map(button => button['aria-pressed']);
@@ -66,13 +68,12 @@ test('presets select ppb, respect air temperature and deselect on custom input',
   assert.equal(fields[1].value, '0.04909');
   elements.warmer.onclick();
   assert.equal(fields[1].value, '0.04901');
-  const saved = document.cookie.split(';')[0];
+  const restored = loadPage();
   presets[1].onclick();
   assert.equal(fields[0].value, '100');
   fields[1].value = '0.08';
   fields[1].input();
   assert.deepEqual(selected(), ['false', 'false']);
-  const restored = loadPage(saved);
   assert.equal(restored.presets[0]['aria-pressed'], 'true');
   assert.equal(restored.elements['air-temp'].value, '25.5');
 });

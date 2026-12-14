@@ -1,22 +1,18 @@
-// Derive the project prefix from this module so local and Pages paths both work.
 export function preferences(slug) {
-  const key = 'toolbox.' + slug + '.v1=';
-  const path = new URL('../' + slug + '/', import.meta.url).pathname;
+  const key = 'toolbox.' + slug;
   return {
-    read(storage = document) {
+    read() {
       try {
-        const entry = storage.cookie.split(/;\s*/).find(item => item.startsWith(key));
-        return entry ? JSON.parse(decodeURIComponent(entry.slice(key.length))) : null;
+        return JSON.parse(localStorage.getItem(key));
       } catch {
         return null;
       }
     },
-    write(value, storage = document) {
+    write(value) {
       try {
-        const data = encodeURIComponent(JSON.stringify(value));
-        storage.cookie = key + data + '; Path=' + path + '; Max-Age=31536000; SameSite=Lax; Secure';
+        localStorage.setItem(key, JSON.stringify(value));
       } catch {
-        // Tools work in memory even when cookies are blocked.
+        // Keep the tool usable when storage is blocked or full.
       }
     },
   };

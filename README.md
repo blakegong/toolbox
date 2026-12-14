@@ -4,9 +4,8 @@
 
 Each tool has a directory under `docs/` and an entry in [the menu catalog](docs/catalog.js).
 Use a stable slug for the folder, URL and preferences. Add an index.html and
-a 300 × 230 icon.webp. Shared CSS, converter controls and cookie handling live
-in `docs/shared/`. Preferences use `toolbox.<slug>.v1` and the tool's URL path.
-The old pourSettings cookie is ignored.
+a 300 × 230 icon.webp. Shared CSS, converter controls and preferences live
+in `docs/shared/`. Each tool saves its inputs under `toolbox.<slug>` in localStorage.
 
 ## Converters
 
@@ -51,8 +50,8 @@ python3 -m http.server 8080 --directory docs
 ```
 
 Open http://localhost:8080/ and verify the illustrations, selection, quantity
-buttons and half-gram controls. Reload to check saved values. A first-party
-cookie remembers settings for up to a year. Use HTTPS for persistence.
+buttons and half-gram controls. Reload to check saved values.
+If browser storage is unavailable, the tools still work without saving.
 
 For GitHub Pages, select **Settings → Pages → Deploy from a branch → main → /docs**
 and save. Only files under `docs/` belong on the public site. Keep all links

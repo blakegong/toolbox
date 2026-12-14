@@ -1,5 +1,5 @@
 import { bindShortcuts } from './shortcuts.js?v=d6e6293bc618';
-import { preferences } from './preferences.js?v=2a22d1ffe98d';
+import { preferences } from './preferences.js?v=5a1cbf21d7db';
 import { convert } from './convert.js?v=4d1faefcec50';
 
 export function mount(tool) {
