@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
   <title>HCHO converter · Toolbox</title>
-  <link rel="stylesheet" href="../shared/base.css">
-  <link rel="stylesheet" href="../shared/converter.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="../shared/base.css?v=6425f6193d44">
+  <link rel="stylesheet" href="../shared/converter.css?v=2c5aaaf09489">
+  <link rel="stylesheet" href="./styles.css?v=a6307c247b8c">
 </head>
 <body>
   <main>
@@ -29,6 +29,11 @@
           <div class="field">
             <input id="first" inputmode="decimal" maxlength="24" autocomplete="off">
             <span></span>
+          </div>
+          <div class="presets" role="group" aria-label="Concentration presets">
+            <small>Presets</small>
+            <button data-ppb="40">40 ppb</button>
+            <button data-ppb="100">100 ppb</button>
           </div>
         </div>
         <span class="arrow" aria-hidden="true">↔</span>
@@ -57,7 +62,7 @@
     </article>
   </main>
   <script type="module">
-    import { mount } from '../shared/converter.js?v=06b657cb43cc';
+    import { mount } from '../shared/converter.js?v=a7ba17d078f4';
     import { hcho } from './conversion.js?v=21ab125d3b33';
     import { setup } from './conditions.js?v=0e77a7e9eef7';
     mount({ ...hcho, setup });

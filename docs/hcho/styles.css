@@ -7,7 +7,7 @@
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.conditions label { font-weight: bold; }
+.conditions label { font-weight: 400; }
 .conditions small { display: block; margin-top: 5px; }
 .conditions .field {
   width: min(52%, 250px);
@@ -18,11 +18,23 @@
 }
 .conditions input {
   text-align: center;
-  font: bold 24px Arial, sans-serif;
+  font: 400 24px var(--sans);
 }
-.conditions button { width: 42px; height: 42px; background: #f3f4ed; }
-.conditions button:active { background: #dde4d7; }
 @media (max-width: 480px) {
   .conditions { flex-direction: column; align-items: stretch; }
   .conditions .field { width: 100%; }
 }
+
+.presets { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.presets small { margin-right: auto; }
+.presets button {
+  flex: 0 1 124px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.presets button[aria-pressed="true"]::before { content: '✓ '; }
+.presets button:hover { border-color: var(--sage); }

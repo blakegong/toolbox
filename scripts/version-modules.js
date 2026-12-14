@@ -6,7 +6,7 @@ import { resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../docs/', import.meta.url));
-const imports = /((?:from |src=)["'])(\.{1,2}\/[^"'?]+\.js)(?:\?v=[0-9a-f]+)?(?=["'])/g;
+const imports = /((?:from |src=|href=)["'])(\.{1,2}\/[^"'?]+\.(?:js|css))(?:\?v=[0-9a-f]+)?(?=["'])/g;
 
 export function versionModules(write = false) {
   const hashes = new Map();
@@ -26,7 +26,7 @@ export function versionModules(write = false) {
     hashes.set(file, hash);
     return hash;
   }
-  for (const page of ['hcho', 'temperature']) visit(resolve(root, page, 'index.html'));
+  for (const page of ['', 'splitter', 'hcho', 'temperature']) visit(resolve(root, page, 'index.html'));
   return changed;
 }
 

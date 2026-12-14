@@ -1,4 +1,4 @@
-import { tools } from './catalog.js';
+import { tools } from './catalog.js?v=d87eca9d35a3';
 
 for (const { slug, title, description } of tools) {
   const link = document.createElement('a');

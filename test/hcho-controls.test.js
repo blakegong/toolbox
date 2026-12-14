@@ -15,12 +15,16 @@ function loadPage(cookie = '') {
     removeAttribute() {}, setAttribute() {}, select() {},
   }));
   const elements = { 'air-temp': { removeAttribute() {}, setAttribute() {} } };
+  const presets = [...html.matchAll(/data-ppb="(\d+)"/g)].map(([, ppb]) => ({
+    dataset: { ppb },
+    setAttribute(key, value) { this[key] = value; },
+  }));
   globalThis.document = {
-    cookie, querySelectorAll: () => fields,
+    cookie, querySelectorAll: selector => ({ ".pair input": fields, "[data-ppb]": presets })[selector] ?? [],
     getElementById: id => elements[id] ??= {},
   };
   mount({ ...hcho, setup });
-  return { fields, elements };
+  return { fields, elements, presets };
 }
 
 test('half-degree buttons preserve the edited concentration and reload scoped preferences', t => {
@@ -46,4 +50,26 @@ test('half-degree buttons preserve the edited concentration and reload scoped pr
   restored.elements.reset.onclick();
   assert.equal(restored.elements['air-temp'].value, '24.5');
   assert.equal(restored.fields[0].value, '');
+});
+
+test('presets select ppb, respect air temperature and deselect on custom input', t => {
+  t.after(() => { delete globalThis.document; });
+  const { fields, elements, presets } = loadPage();
+  const selected = () => presets.map(button => button['aria-pressed']);
+  assert.deepEqual(selected(), ['false', 'true']);
+  presets[0].onclick();
+  assert.deepEqual(selected(), ['true', 'false']);
+  assert.equal(fields[0].value, '40');
+  const start = Number(fields[1].value);
+  elements.warmer.onclick();
+  assert.ok(Number(fields[1].value) < start);
+  const saved = document.cookie.split(';')[0];
+  presets[1].onclick();
+  assert.equal(fields[0].value, '100');
+  fields[1].value = '0.08';
+  fields[1].input();
+  assert.deepEqual(selected(), ['false', 'false']);
+  const restored = loadPage(saved);
+  assert.equal(restored.presets[0]['aria-pressed'], 'true');
+  assert.equal(restored.elements['air-temp'].value, '25.5');
 });

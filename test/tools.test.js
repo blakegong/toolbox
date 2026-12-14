@@ -71,7 +71,7 @@ test('air temperature changes the HCHO factor in both directions', () => {
   assert.ok(Math.abs(hcho.reverse(hcho.forward(120, cold), cold) - 120) < 1e-9);
 });
 
-test('converter imports include current dependency hashes', async () => {
+test('current pages include current dependency hashes', async () => {
   const { versionModules } = await import('../scripts/version-modules.js');
   assert.deepEqual(versionModules(), [], 'Run node scripts/version-modules.js after editing converters');
 });

@@ -1,0 +1,30 @@
+.scale {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr) 23%;
+  align-items: center;
+  gap: clamp(8px, 3vw, 22px);
+  text-align: center;
+}
+[data-adjust] { display: grid; gap: 6px; }
+[data-adjust] button {
+  min-height: 44px;
+  border-radius: 11px;
+  font-size: 17px;
+  color: var(--ink);
+}
+.decrease button { background: #f7e9d9; }
+.increase button { background: #e6eed9; }
+[data-adjust] button:active { filter: brightness(.92); }
+.reading { min-width: 0; }
+.reading .field { background: white; height: 54px; padding: 0 8px; gap: 2px; }
+.reading input { font-size: clamp(17px, 4.8vw, 23px); text-align: center; }
+.reading span { font-size: 16px; }
+.pair { position: relative; }
+.pair::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.arrow { background: white; padding: 0 6px; }

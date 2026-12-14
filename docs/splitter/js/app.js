@@ -1,6 +1,6 @@
-import { cups } from './cups.js';
-import { adjust, calculate, grams, STEP } from './calculator.js';
-import { defaults, restore, save } from './settings.js';
+import { cups } from './cups.js?v=d91b389d1193';
+import { adjust, calculate, grams, STEP } from './calculator.js?v=e0402d030b6f';
+import { defaults, restore, save } from './settings.js?v=2a6ca4ef7c33';
 
 const byId = id => document.getElementById(id);
 let state = restore(cups);

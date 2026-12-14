@@ -13,7 +13,7 @@ nav a {
   border: 1px solid #ded9cf;
   border-radius: 20px;
   box-shadow: 0 5px 12px #584a3910;
-  font: clamp(21px, 4vw, 30px) Georgia, serif;
+  font: clamp(21px, 4vw, 30px) var(--sans);
 }
 nav a:hover, nav a:focus-visible { border-color: var(--sage); box-shadow: 0 5px 15px #58644721; }
 nav a::after {
@@ -25,7 +25,7 @@ nav a::after {
   transform: rotate(-45deg);
 }
 nav img { width: 100%; aspect-ratio: 300/230; }
-nav small { display: block; margin-top: 6px; font: clamp(14px, 2vw, 18px) Arial, sans-serif; }
+nav small { display: block; margin-top: 6px; font: clamp(14px, 2vw, 18px) var(--sans); }
 @media (max-width: 500px) {
   nav a { min-height: 104px; border-radius: 16px; }
 }

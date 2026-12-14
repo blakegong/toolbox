@@ -1,5 +1,5 @@
-import { preferences } from '../../shared/preferences.js';
-import { grams } from './calculator.js';
+import { preferences } from '../../shared/preferences.js?v=2a22d1ffe98d';
+import { grams } from './calculator.js?v=e0402d030b6f';
 
 const settings = preferences('splitter');
 
