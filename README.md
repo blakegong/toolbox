@@ -47,3 +47,11 @@ Per-cup weights round independently to 0.1 g.
 HCHO uses the ideal gas law at the selected temperature and 1 atm with
 [NIST's molar mass](https://webbook.nist.gov/cgi/cbook.cgi?Name=50-00-0).
 At 25 °C, 1000 ppb rounds to [1.23 mg/m³](https://www.cdc.gov/niosh/npg/npgd0293.html).
+
+## Mobile and offline
+
+Hold an adjustment button to repeat. Release or move off it to stop.
+Open the menu online before adding Toolbox to the Home Screen. After the
+service worker installs, the menu and all tools are available offline.
+The existing hash script also refreshes the offline file list. It includes
+only app files. Inputs stay in localStorage.

@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
   <meta name="description" content="Divide espresso by cup capacity and calculate the final coffee ratio.">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <script type="module" src="../shared/offline.js?v=c509b8a5d07b"></script>
   <title>Splitter</title>
-  <link rel="stylesheet" href="../shared/base.css?v=bff37c371aad">
-  <link rel="stylesheet" href="./styles.css?v=5726d06e28d1">
-  <script type="module" src="./js/app.js?v=62e67f859bae"></script>
+  <link rel="stylesheet" href="../shared/base.css?v=18a00b03d65d">
+  <link rel="stylesheet" href="./styles.css?v=8e4d1d98fe08">
+  <script type="module" src="./js/app.js?v=ae9201ed70e3"></script>
 </head>
 <body>
   <main>
@@ -30,7 +33,7 @@
           <label for="weight">Liquid weight</label>
           <div class="field">
             <button class="minus">−</button>
-            <input inputmode="decimal" id="weight" placeholder="0" aria-describedby="unit">
+            <input inputmode="decimal" id="weight" placeholder="0" aria-describedby="unit" maxlength="24">
             <span id="unit">g</span>
             <button class="plus">+</button>
           </div>
@@ -39,7 +42,7 @@
           <label for="dose">Coffee dose</label>
           <div class="field">
             <button class="minus">−</button>
-            <input inputmode="decimal" id="dose" placeholder="22" aria-describedby="unit">
+            <input inputmode="decimal" id="dose" placeholder="22" aria-describedby="unit" maxlength="24">
             <span>g</span>
             <button class="plus">+</button>
           </div>

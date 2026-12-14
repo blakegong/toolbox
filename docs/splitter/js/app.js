@@ -1,3 +1,4 @@
+import { onStep } from '../../shared/hold.js?v=a3716c5d8b92';
 import { cups } from './cups.js?v=d91b389d1193';
 import { adjust, calculate, grams, STEP } from './calculator.js?v=e0402d030b6f';
 import { defaults, restore, save } from './settings.js?v=389bf5cc98c7';
@@ -22,8 +23,8 @@ function createCard(cup) {
     update();
   }
   checkbox.onchange = () => select(Number(checkbox.checked));
-  minus.onclick = () => select(state.quantities[cup.id] - 1);
-  plus.onclick = () => select(state.quantities[cup.id] + 1);
+  onStep(minus, () => select(state.quantities[cup.id] - 1));
+  onStep(plus, () => select(state.quantities[cup.id] + 1));
   byId('cups').append(card);
 
   return () => {
@@ -46,10 +47,10 @@ function bindWeight(key) {
     const button = field.querySelector(direction < 0 ? '.minus' : '.plus');
     const action = direction < 0 ? 'Decrease' : 'Increase';
     button.ariaLabel = [action, input.labels[0].textContent, 'by', STEP, 'grams'].join(' ');
-    button.onclick = () => {
+    onStep(button, () => {
       state[key] = adjust(state[key], direction);
       update();
-    };
+    });
   }
   return () => {
     if (input.value !== state[key]) input.value = state[key];

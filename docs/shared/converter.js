@@ -29,6 +29,7 @@ export function mount(tool, options = {}, saved = preferences(tool.slug).read())
 
   fields.forEach((input, side) => {
     input.labels[0].textContent = tool.labels[side];
+    input.setAttribute('aria-describedby', 'message');
     input.nextElementSibling.textContent = tool.units[side];
     input.addEventListener('input', () => edit(side));
     input.addEventListener('focus', () => input.select());

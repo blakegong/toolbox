@@ -1,4 +1,5 @@
-import { mount } from '../shared/converter.js?v=99a842a538ae';
+import { onStep } from '../shared/hold.js?v=a3716c5d8b92';
+import { mount } from '../shared/converter.js?v=069beee5d2f4';
 import { preferences } from '../shared/preferences.js?v=5a1cbf21d7db';
 import { hcho, DEFAULT_TEMP } from './conversion.js?v=3b781aeeaee1';
 
@@ -41,8 +42,8 @@ function step(delta) {
   display();
 }
 
-cooler.onclick = () => step(-0.5);
-warmer.onclick = () => step(0.5);
+onStep(cooler, () => step(-0.5));
+onStep(warmer, () => step(0.5));
 input.onfocus = () => input.select();
 input.oninput = () => {
   const raw = input.value.trim().replace(',', '.').replace('−', '-');
